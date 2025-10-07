@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Cafe Places</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='assets/css/styles.css') }}">
+</head>
+<body style="background-image: url('{{ url_for('static', filename='./assets/img/cafe_place.png') }}">
+
+<h1>Welcome to the Best Cafe Places</h1>
+
+<div class="menu">
+    <form action="{{ url_for('routes.home') }}">
+        <button class="btn home-button">Home</button>
+    </form>
+
+    <form action="{{ url_for('routes.get_cafe_by_name') }}" method="get">
+        <input type="text" id="datatable-search-name-input" name="name" class="input-field"
+               placeholder="Search By Name">
+        <button class="btn search-button">Search</button>
+    </form>
+
+    <form action="{{ url_for('routes.get_cafe_by_loc') }}" method="get">
+        <input type="text" id="datatable-search-loc-input" name="location" class="input-field"
+               placeholder="Search By Location">
+        <button class="btn search-button">Search</button>
+    </form>
+
+    <table>
+        <tr>
+            <td>
+                <label>Toilet</label>
+            </td>
+            <td>
+                <form action="{{ url_for('routes.get_cafe_by_toilet') }}">
+                    <input type="checkbox" name="toilet" class="input-field">
+                </form>
+            </td>
+        </tr>
+
+        <tr>
+            <td>
+                <label>Wifi</label>
+            </td>
+            <td>
+                <form action="{{ url_for('routes.post_new_cafe') }}">
+                    <input type="checkbox" name="wifi" class="input-field">
+                </form>
+            </td>
+        </tr>
+
+        <tr>
+            <td>
+                <label>Sockets</label>
+            </td>
+            <td>
+                <form action="{{ url_for('routes.post_new_cafe') }}">
+                    <input type="checkbox" name="sockets" class="input-field">
+                </form>
+            </td>
+        </tr>
+
+        <tr>
+            <td>
+                <label>Calls</label>
+            </td>
+            <td>
+                <form action="{{ url_for('routes.post_new_cafe') }}">
+                    <input type="checkbox" name="calls" class="input-field">
+                </form>
+            </td>
+        </tr>
+
+    </table>
+
+    <form action="{{ url_for('routes.post_new_cafe') }}">
+        <button class="btn add-edit-button">Add Cafe</button>
+    </form>
+</div>
+
+{% if request.args.get("message") %}
+<h2>{{ request.args.get("message") }}</h2>
+{% endif %}
+
+<div class="centered">
+    <table class="table">
+        <tbody>
+        {% for cafe in cafes %}
+        <tr>
+            <td>
+                <h3>{{cafe.name}}, <a href="{{cafe.map_url}}" target="_blank">{{cafe.location}}</a></h3>
+                <div class="action-buttons">
+                    <form action="{{ url_for('routes.update_cafe', cafe_id=cafe.id) }}" method="post">
+                        <button class="btn add-edit-button">Edit</button>
+                    </form>
+                    <form action="{{ url_for('routes.delete_cafe', cafe_id=cafe.id) }}" method="post">
+                        <button type="submit" class="btn delete-button">Delete</button>
+                    </form>
+                </div>
+            </td>
+        </tr>
+        <tr>
+            <td><img src="{{cafe.img_url}}" alt="{{cafe.name}}" width="350" height="350"></td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

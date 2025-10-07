@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    {% if mode == "add" %}
+    <title>Add Cafe</title>
+    {% elif mode == "edit" %}
+    <title>Edit Cafe</title>
+    {% endif %}
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='./assets/css/styles.css') }}">
+</head>
+
+<body style="background-image: url('{{ url_for('static', filename='./assets/img/cafe_place.png') }}">
+
+<form action="{{ url_for('routes.home') }}">
+    <button class="btn home-button">Home</button>
+</form>
+
+{% if request.args.get("message") %}
+<h2>{{ request.args.get("message") }}</h2>
+{% endif %}
+
+<div class="centered">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-8">
+                <form method="POST" action="{{ form_action }}" class="text-center" novalidate>
+                    {{ form.csrf_token }}
+                    <table class="add-edit-table">
+                        <tr class="table-row">
+                            <td>
+                                {{ form.name.label }}
+                            </td>
+                            <td>
+                                {{ form.name(class="input-field", size=30) }}
+                                {% for err in form.name.errors %}
+                                <span style="color:red">{{ err }}</span>
+                                {% endfor %}
+                            </td>
+                        </tr>
+
+                        <tr class="table-row">
+                            <td>
+                                {{ form.map_url.label }}
+                            </td>
+                            <td>
+                                {{ form.map_url(class="input-field", size=30) }}
+                                {% for err in form.map_url.errors %}
+                                <span style="color:red">{{ err }}</span>
+                                {% endfor %}
+                            </td>
+                        </tr>
+
+                        <tr class="table-row">
+                            <td>
+                                {{ form.img_url.label }}
+                            </td>
+                            <td>
+                                {{ form.img_url(class="input-field", size=30) }}
+                                {% for err in form.img_url.errors %}
+                                <span style="color:red">{{ err }}</span>
+                                {% endfor %}
+                            </td>
+                        </tr>
+
+                        <tr class="table-row">
+                            <td>
+                                {{ form.location.label }}
+                            </td>
+                            <td>
+                                {{ form.location(class="input-field", size=30) }}
+                                {% for err in form.location.errors %}
+                                <span style="color:red">{{ err }}</span>
+                                {% endfor %}
+                            </td>
+                        </tr>
+
+                        <tr class="table-row">
+                            <td>
+                                {{ form.seats.label }}
+                            </td>
+                            <td>
+                                {{ form.seats(class="input-field", size=30) }}
+                                {% for err in form.seats.errors %}
+                                <span style="color:red">{{ err }}</span>
+                                {% endfor %}
+                            </td>
+                        </tr>
+
+                        <tr class="table-row">
+                            <td>
+                                {{ form.coffee_price.label }}
+                            </td>
+                            <td>
+                                {{ form.coffee_price(class="input-field", size=30) }}
+                                {% for err in form.coffee_price.errors %}
+                                <span style="color:red">{{ err }}</span>
+                                {% endfor %}
+                            </td>
+                        </tr>
+
+                        <tr class="table-row">
+                            <td>
+                                {{ form.toilet.label }}
+                            </td>
+                            <td>
+                                {{ form.toilet() }}
+                                {% for err in form.toilet.errors %}
+                                <span style="color:red">{{ err }}</span>
+                                {% endfor %}
+                            </td>
+                        </tr>
+
+                        <tr class="table-row">
+                            <td>
+                                {{ form.wifi.label }}
+                            </td>
+                            <td>
+                                {{ form.wifi() }}
+                                {% for err in form.wifi.errors %}
+                                <span style="color:red">{{ err }}</span>
+                                {% endfor %}
+                            </td>
+                        </tr>
+
+                        <tr class="table-row">
+                            <td>
+                                {{ form.sockets.label }}
+                            </td>
+                            <td>
+                                {{ form.sockets() }}
+                                {% for err in form.sockets.errors %}
+                                <span style="color:red">{{ err }}</span>
+                                {% endfor %}
+                            </td>
+                        </tr>
+
+                        <tr class="table-row">
+                            <td>
+                                {{ form.calls.label }}
+                            </td>
+                            <td>
+                                {{ form.calls() }}
+                                {% for err in form.calls.errors %}
+                                <span style="color:red">{{ err }}</span>
+                                {% endfor %}
+                            </td>
+                        </tr>
+                    </table>
+                    <div class="centered">
+                        {% if mode == "add" %}
+                        {{form.add(class="btn add-edit-button")}}
+                        {% elif mode == "edit" %}
+                        {{form.edit(class="btn add-edit-button")}}
+                        {% endif %}
+                        {{form.delete(class="btn delete-button")}}
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

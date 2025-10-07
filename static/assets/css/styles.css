@@ -1,0 +1,77 @@
+.btn {
+    border-radius: 5px;
+    margin-top: 10px;
+    margin-right: 10px;
+    width: 100px;
+}
+
+.home-button {
+    color: blue
+}
+
+.add-edit-button {
+    color: green
+}
+
+.delete-button {
+    color: red;
+}
+
+h1 {
+    text-align: center;
+}
+
+h2 {
+    text-align: center;
+}
+
+h3 {
+    text-align: left-center;
+}
+
+input {
+    border-radius: 5px;
+}
+
+body {
+  background-color: powderblue;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+
+div {
+    margin-top: 10px;
+    margin-right: 15px;
+    margin-bottom: 10px;
+    margin-left: 15px;
+}
+.menu{
+    position: fixed;
+}
+.centered {
+    display: flex;
+    justify-content: center;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.add-edit-table {
+    margin-top: 10px;
+    margin-right: 15px;
+    margin-bottom: 10px;
+    margin-left: 15px;
+}
+
+.table-row td {
+    padding: 10px;
+}
+
+td {
+    margin-top: 10px;
+}
+
+
